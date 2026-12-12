@@ -252,6 +252,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
  if(!online||!uid){toast('Voting opens soon');return}
  markView(id);
  const key=a==='vote'?'votes':'likes';const on=D[key][id]&&D[key][id][uid];const ref=db.ref(`banners/${key}/${id}/${uid}`);
+ if(a==='vote'){const B=battleIds();if(!B.includes(id)){toast("Vote in Today's Battle");return}
+  const bkey=B.join(',');const ck=getPick();const mine=B.find(x=>D.votes[x]&&D.votes[x][uid]);
+  if(on){toast('You already picked this one');return}
+  if(!mine&&ck&&ck.k===bkey&&ck.id!==id){toast('1 pick per battle. You already voted');return}
+  const up={};B.forEach(x=>{if(x!==id&&D.votes[x]&&D.votes[x][uid])up[`banners/votes/${x}/${uid}`]=null});up[`banners/votes/${id}/${uid}`]=firebase.database.ServerValue.TIMESTAMP;
+  db.ref().update(up).then(()=>{setPick(bkey,id);ga('banner_vote',id);toast(mine?'Vote moved':'Vote counted')}).catch(()=>toast('Voting opens soon'));return}
  (on?ref.remove():ref.set(firebase.database.ServerValue.TIMESTAMP)).then(()=>{if(!on){ga(a==='vote'?'banner_vote':'banner_like',id);toast(a==='vote'?'Vote counted':'Liked')}}).catch(()=>toast('Voting opens soon'))});
 
 // ---------- comments ----------
@@ -277,13 +283,15 @@ $('#csend').onclick=()=>{const m=$('#ctext').value.trim().slice(0,CFG.guards.max
  document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause();else if(started)play()});
  a.addEventListener('pause',ui);a.addEventListener('play',()=>{started=true;ui()});ui();if(want)a.play().then(()=>{started=true;ui()}).catch(()=>{})})();
 
+function getPick(){try{const m=document.cookie.match(/(?:^|; )bd_pick=([^;]*)/);const v=m?decodeURIComponent(m[1]):localStorage.getItem('bd_pick');return v?JSON.parse(v):null}catch(e){return null}}
+function setPick(k,id){const v=JSON.stringify({k,id});try{localStorage.setItem('bd_pick',v)}catch(e){}document.cookie='bd_pick='+encodeURIComponent(v)+';max-age=31536000;path=/;SameSite=Lax'}
 // ---------- firebase ----------
 function loadScript(s){return new Promise((r,j)=>{const e=document.createElement('script');e.src=s;e.onload=r;e.onerror=j;document.head.appendChild(e)})}
 async function connect(){const FB='https://www.gstatic.com/firebasejs/10.12.2/';
  try{await loadScript(FB+'firebase-app-compat.js');await loadScript(FB+'firebase-auth-compat.js');await loadScript(FB+'firebase-database-compat.js');
   firebase.initializeApp(window.FIREBASE_CONFIG);db=firebase.database();
   for(const k of Object.keys(D))db.ref('banners/'+k).on('value',s=>{D[k]=s.val()||{};loaded[k]=1;online=true;rerender()},()=>{});
-  const cred=await firebase.auth().signInAnonymously();uid=cred.user.uid;rerender()}
+  await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});const cred=firebase.auth().currentUser?{user:firebase.auth().currentUser}:await firebase.auth().signInAnonymously();uid=cred.user.uid;rerender()}
  catch(e){console.warn('offline mode',e&&e.message)}}
 
 Promise.all([fetch('ranking.json',{cache:'no-cache'}).then(r=>r.json()),fetch('banners.json',{cache:'no-cache'}).then(r=>r.json())]).then(([c,l])=>{
