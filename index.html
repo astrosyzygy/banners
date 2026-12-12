@@ -150,7 +150,7 @@ footer a{color:var(--mute)}
 </div></div>
 <div id="toast"></div>
 <div id="mus"><button id="mbtn" aria-label="Music on/off">🔇</button><span>Music: Wrong Place — Hurricane Wisdom</span></div>
-<audio id="aud" src="music.mp3" loop preload="none"></audio>
+<audio id="aud" src="music.mp3" loop autoplay preload="auto"></audio>
 
 <script src="fb-config.js"></script>
 <script>
@@ -202,7 +202,7 @@ function counts(p){return `<div class="counts"><span>❤ <b>${fmt(p.likes)}</b><
 function btns(id,small){const L=uid&&D.likes[id]&&D.likes[id][uid],V=uid&&D.votes[id]&&D.votes[id][uid];
  const base='banners/'+id+'/';
  return `<div class="btns"><button class="vt${V?' on':''}" data-a="vote" data-id="${id}">▲ ${V?'Voted':'Vote'}</button><button class="lk${L?' on':''}" data-a="like" data-id="${id}">❤ ${L?'Liked':'Like'}</button>${small?'':`<button data-a="cm" data-id="${id}">💬 Chat</button>`}<a class="dl" data-a="dl" data-id="${id}" href="${base}${id}-1920x1080.mp4" download="${id}-banner.mp4">⬇ Get</a></div>`}
-function vid(id){const base='banners/'+id+'/';return `<video muted loop playsinline preload="none" poster="${base}poster.jpg" data-src="${base}preview.mp4" data-id="${id}"></video>`}
+function vid(id){const base='banners/'+id+'/';return `<video muted autoplay loop playsinline preload="auto" poster="${base}poster.jpg" data-src="${base}preview.mp4" data-id="${id}"></video>`}
 function cardInner(id,tags,extra,small){const b=by[id],s=stats(id);return `<div class="vid">${vid(id)}<div class="bad">${tags}</div></div><div class="info"><div class="title">${esc(b.title)}</div>${extra||''}${counts(s.pub)}${btns(id,small)}</div>`}
 
 function latest(map){const ks=Object.keys(map||{}).filter(k=>k<=today).sort();return ks.length?map[ks[ks.length-1]]:null}
@@ -237,8 +237,10 @@ function refreshBotdCounts(){const el=$('#botd .card');if(!el)return;const id=el
 let rt=0;function rerender(){if(rt)return;rt=requestAnimationFrame(()=>{rt=0;refreshBotdCounts();renderBattle();renderRank();if(openBid)renderComments();document.querySelectorAll('video').forEach(v=>{if(!v.paused&&v.dataset.id)markView(v.dataset.id)})})}
 
 // ---------- videos + views ----------
-const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>=.5){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});v._vt=setTimeout(()=>markView(v.dataset.id),1000)}else{v.pause();clearTimeout(v._vt)}}),{threshold:[0,.5]}):null;
-function hookVideos(root){root.querySelectorAll('video[data-src]').forEach(v=>{if(io)io.observe(v);else{v.src=v.dataset.src;v.play().catch(()=>{})}})}
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>=.5){v._vt=setTimeout(()=>markView(v.dataset.id),1000)}else{clearTimeout(v._vt)}}),{threshold:[0,.5]}):null;
+function hookVideos(root){root.querySelectorAll('video[data-src]').forEach(v=>{if(!v.src)v.src=v.dataset.src;v.muted=true;v.play().catch(()=>{});if(io)io.observe(v)})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)document.querySelectorAll('video[data-src]').forEach(v=>v.play().catch(()=>{}))});
+document.addEventListener('touchstart',()=>document.querySelectorAll('video[data-src]').forEach(v=>{if(v.paused)v.play().catch(()=>{})}),{passive:true});
 const viewed={},loaded={};function markView(id){if(!online||!uid||!loaded.views||viewed[id])return;viewed[id]=1;const d=Math.floor(Date.now()/DAY);const cur=(D.views[id]||{})[uid];
  if(cur&&cur.d>=d)return;db.ref(`banners/views/${id}/${uid}`).set({d,c:cur?(cur.c||0)+1:1}).catch(()=>{})}
 
@@ -266,14 +268,14 @@ $('#csend').onclick=()=>{const m=$('#ctext').value.trim().slice(0,CFG.guards.max
  db.ref().update(up).then(()=>{$('#ctext').value='';ga('banner_comment',openBid);if(a.spam)toast('Posted')}).catch(()=>toast('Slow down, try again in a few seconds'))};
 
 // ---------- music ----------
-(function(){const a=$('#aud'),b=$('#mbtn');a.volume=.25;let want=localStorage.getItem('bd_music')!=='off',started=false;
- const ui=()=>b.textContent=(want&&!a.paused)?'🔊':'🔇';
+(function(){const a=$('#aud'),b=$('#mbtn');a.volume=.5;let want=localStorage.getItem('bd_music2')!=='off',started=false;
+ const ui=()=>b.textContent=want?'🔊':'🔇';
  const play=()=>{if(!want||document.hidden)return;a.play().then(ui).catch(ui)};
- const first=()=>{if(started)return;started=true;['pointerdown','touchstart','keydown','scroll'].forEach(e=>removeEventListener(e,first,true));play()};
+ const first=()=>{if(started||!a.paused){started=true;}if(!a.paused)return;started=true;['pointerdown','touchstart','keydown','scroll'].forEach(e=>removeEventListener(e,first,true));play()};
  ['pointerdown','touchstart','keydown','scroll'].forEach(e=>addEventListener(e,first,{capture:true,passive:true}));
- b.addEventListener('click',e=>{e.stopPropagation();started=true;want=!(want&&!a.paused);localStorage.setItem('bd_music',want?'on':'off');if(want)play();else{a.pause();ui()}});
+ b.addEventListener('click',e=>{e.stopPropagation();started=true;want=!(want&&!a.paused);localStorage.setItem('bd_music2',want?'on':'off');if(want)play();else{a.pause();ui()}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause();else if(started)play()});
- a.addEventListener('pause',ui);a.addEventListener('play',ui)})();
+ a.addEventListener('pause',ui);a.addEventListener('play',()=>{started=true;ui()});ui();if(want)a.play().then(()=>{started=true;ui()}).catch(()=>{})})();
 
 // ---------- firebase ----------
 function loadScript(s){return new Promise((r,j)=>{const e=document.createElement('script');e.src=s;e.onload=r;e.onerror=j;document.head.appendChild(e)})}
