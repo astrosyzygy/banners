@@ -239,9 +239,13 @@ let rt=0;function rerender(){if(rt)return;rt=requestAnimationFrame(()=>{rt=0;ref
 
 // ---------- videos + views ----------
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>=.5){v._vt=setTimeout(()=>markView(v.dataset.id),1000)}else{clearTimeout(v._vt)}}),{threshold:[0,.5]}):null;
-function hookVideos(root){root.querySelectorAll('video[data-src]').forEach(v=>{if(!v.src)v.src=v.dataset.src;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.controls=false;v.setAttribute('webkit-playsinline','');v.play().catch(()=>{});if(io)io.observe(v)})}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)document.querySelectorAll('video[data-src]').forEach(v=>v.play().catch(()=>{}))});
-document.addEventListener('touchstart',()=>document.querySelectorAll('video[data-src]').forEach(v=>{if(v.paused)v.play().catch(()=>{})}),{passive:true});
+function hookVideos(root){root.querySelectorAll('video[data-src]').forEach(v=>{if(!v.src)v.src=v.dataset.src;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.controls=false;v.setAttribute('webkit-playsinline','');if(!NOINLINE)v.play().catch(()=>{});if(io)io.observe(v)})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!NOINLINE)document.querySelectorAll('video[data-src]').forEach(v=>v.play().catch(()=>{}))});
+let NOINLINE=false;const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function stillMode(){if(NOINLINE)return;NOINLINE=true;document.querySelectorAll('video[data-src]').forEach(v=>{try{v.pause();if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen()}catch(e){}v.removeAttribute('autoplay')});toast('Tip: open in Safari to see banners move')}
+document.addEventListener('webkitbeginfullscreen',e=>{if(e.target&&e.target.matches&&e.target.matches('video[data-src]')){try{e.target.webkitExitFullscreen()}catch(x){}stillMode()}},true);
+document.addEventListener('fullscreenchange',()=>{const f=document.fullscreenElement;if(f&&f.matches&&f.matches('video[data-src]')){document.exitFullscreen().catch(()=>{});stillMode()}});
+if(!IOS)document.addEventListener('touchstart',()=>{if(NOINLINE)return;document.querySelectorAll('video[data-src]').forEach(v=>{if(v.paused)v.play().catch(()=>{})})},{passive:true});
 const viewed={},loaded={};function markView(id){if(!online||!uid||!loaded.views||viewed[id])return;viewed[id]=1;const d=Math.floor(Date.now()/DAY);const cur=(D.views[id]||{})[uid];
  if(cur&&cur.d>=d)return;db.ref(`banners/views/${id}/${uid}`).set({d,c:cur?(cur.c||0)+1:1}).catch(()=>{})}
 
