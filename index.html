@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L5TFMZWP5V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L5TFMZWP5V');</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free TikTok Live Banners — Banner of the Day | Astrosyzygy</title>
+<meta name="description" content="How to add a TikTok banner (the new profile background update) + free TikTok live banner downloads. Banner of the Day, 3 new moving banners daily, vote for your favorite.">
+<meta name="theme-color" content="#05030c">
+<meta property="og:title" content="Free TikTok Live Banners — Banner of the Day | Astrosyzygy">
+<meta property="og:description" content="How to add a TikTok banner + free live banner downloads. Banner of the Day + 3 new daily.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://astrosyzygy.github.io/banners/">
+<meta property="og:image" content="https://astrosyzygy.github.io/banners/banners/astronaut-sparks/poster.jpg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#05030c;--card:#0d0a1c;--line:#2e2150;--cyan:#33f0ff;--mag:#ff3df2;--gold:#ffc83d;--text:#ece8ff;--mute:#9a92c4}
+html,body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% -10%,#1d0b3d 0%,transparent 60%),var(--bg);min-height:100vh}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:10px 14px 50px}
+header{text-align:center;padding:26px 0 4px}
+h1{font-size:clamp(34px,10vw,64px);font-weight:900;letter-spacing:.04em;text-transform:uppercase;line-height:1;
+ background:linear-gradient(90deg,var(--cyan),var(--mag) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,61,242,.35))}
+.tag{color:var(--mute);margin-top:8px;font-size:15px}
+.tik{display:inline-block;margin-top:10px;color:var(--cyan);font-weight:800;text-decoration:none;font-size:14px}
+h2{margin:30px 0 4px;font-size:19px;letter-spacing:.12em;text-transform:uppercase}
+.sub{color:var(--mute);font-size:14px;margin-bottom:12px}
+.card{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(170deg,#1a1036,var(--card) 45%);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.vid{position:relative;aspect-ratio:16/9;background:#000}
+.vid video,.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.bad{position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:2}
+.bad span{font-weight:900;font-size:11px;padding:4px 8px;border-radius:6px;letter-spacing:.08em;background:var(--gold);color:#140b00}
+.bad span.win{background:linear-gradient(90deg,var(--gold),#ff9d2e);box-shadow:0 0 14px rgba(255,200,61,.7)}
+.bad span.new{background:var(--cyan)}
+.info{padding:11px 13px 13px}
+.title{font-size:18px;font-weight:800}
+.counts{display:flex;gap:12px;color:var(--mute);font-size:13px;margin:6px 0 10px;flex-wrap:wrap}
+.counts b{color:var(--text)}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px}
+.btns button,.btns a{font:inherit;font-weight:800;font-size:13px;border-radius:11px;padding:10px 4px;text-align:center;text-decoration:none;cursor:pointer;
+ border:1px solid var(--line);background:rgba(20,14,40,.9);color:var(--text);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btns .dl{background:var(--cyan);color:#05030c;border-color:var(--cyan)}
+.btns .on{border-color:var(--mag);color:var(--mag);box-shadow:0 0 10px rgba(255,61,242,.35)}
+.btns .vt.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px rgba(255,200,61,.35)}
+.hero{border:2px solid var(--gold);box-shadow:0 0 30px rgba(255,200,61,.25),0 6px 20px rgba(0,0,0,.6)}
+/* battle */
+#battle{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#battle .card{will-change:transform}
+#battle .card.lead{grid-column:1/-1}
+#battle .card:not(.lead) .title{font-size:15px}
+#battle .card:not(.lead) .btns{grid-template-columns:1fr 1fr}
+.lead{border:0;padding:3px;background:transparent;overflow:hidden;isolation:isolate}
+.lead::before{content:"";position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;z-index:-2;
+ background:conic-gradient(var(--cyan),var(--mag),var(--gold),var(--cyan));transform:translate(-50%,-50%) rotate(0deg);animation:spin 4s linear infinite}
+.lead::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:16px;box-shadow:0 0 40px 6px rgba(255,61,242,.55);opacity:.4;animation:pulse 1.6s ease-in-out infinite}
+.lead>.inner{border-radius:13px;overflow:hidden;background:linear-gradient(170deg,#1a1036,var(--card) 45%)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes pulse{50%{opacity:1}}
+.bar{height:8px;border-radius:99px;background:#1b1433;overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--mag));transform-origin:left;transition:width .6s ease}
+.pct{font-size:12px;color:var(--mute);margin:4px 0 8px;display:flex;justify-content:space-between}
+.pct b{color:var(--text)}
+/* ranking */
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{font:inherit;font-weight:800;font-size:14px;border:1px solid var(--line);background:rgba(13,10,28,.8);color:var(--text);border-radius:999px;padding:8px 14px}
+.tabs button.on{background:var(--cyan);color:#05030c;border-color:var(--cyan)}
+.row{display:grid;grid-template-columns:24px 92px 1fr auto;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:rgba(13,10,28,.85)}
+.row .rk{font-weight:900;font-size:18px;color:var(--gold);text-align:center}
+.row img{width:92px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
+.row .t{font-weight:800;font-size:14px}
+.row .c{color:var(--mute);font-size:12px;margin-top:3px}
+.row a{font-weight:800;font-size:12px;background:var(--cyan);color:#05030c;text-decoration:none;border-radius:10px;padding:8px 9px}
+.how{padding:14px 15px 15px;margin-top:18px}
+.how ol{margin:4px 0 8px 22px;font-size:15px;line-height:1.7}
+.how .note{color:var(--mute);font-size:13px;margin-bottom:12px}
+.tut{display:block;text-align:center;background:linear-gradient(90deg,var(--mag),#ff5f8f);color:#fff;font-weight:900;font-size:17px;text-decoration:none;padding:14px;border-radius:14px;box-shadow:0 0 18px rgba(255,61,242,.45)}
+.guide{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:10px;text-decoration:none;color:inherit}
+.guide img{width:120px;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.guide .cta{display:inline-block;margin-top:6px;background:var(--gold);color:#140b00;font-weight:900;font-size:13px;padding:7px 11px;border-radius:9px}
+details.howto{border:1px solid var(--line);border-radius:14px;padding:10px 13px;background:rgba(13,10,28,.8);font-size:14px;color:var(--mute)}
+details.howto summary{color:var(--text);font-weight:800;cursor:pointer}
+details.howto ol{margin:8px 0 6px 20px}
+/* comments sheet */
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+#sheet .pane{width:100%;max-width:640px;max-height:80vh;display:flex;flex-direction:column;background:#0d0a1c;border:1px solid var(--line);border-radius:18px 18px 0 0;padding:14px}
+#sheet h3{font-size:16px;margin-bottom:8px;display:flex;justify-content:space-between}
+#sheet h3 button{font:inherit;background:none;border:0;color:var(--mute);font-size:22px;line-height:1}
+#clist{overflow-y:auto;flex:1;min-height:80px}
+.cm{padding:8px 0;border-bottom:1px solid #1d1636;font-size:14px;word-wrap:break-word}
+.cm b{color:var(--cyan);font-size:13px}.cm small{color:var(--mute);font-size:11px;margin-left:6px}
+.cform{display:grid;grid-template-columns:90px 1fr auto;gap:6px;margin-top:10px}
+.cform input{font:inherit;font-size:15px;min-width:0;padding:10px;border-radius:10px;border:1px solid var(--line);background:#120d26;color:var(--text)}
+.cform button{font:inherit;font-weight:800;padding:10px 12px;border-radius:10px;border:0;background:var(--mag);color:#fff}
+#mus{position:fixed;right:10px;bottom:12px;z-index:15;display:flex;align-items:center;gap:6px;background:rgba(13,10,28,.85);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;font-size:11px;color:var(--mute);backdrop-filter:blur(6px)}
+#mus button{font-size:18px;width:34px;height:34px;border-radius:50%;border:0;background:#1e1540;color:var(--text);cursor:pointer}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e1540;border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.show{opacity:1}
+.empty{color:var(--mute);padding:20px;text-align:center}
+footer{text-align:center;color:var(--mute);font-size:12px;margin-top:30px}
+footer a{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.lead::before,.lead::after{animation:none}.bar i{transition:none}}
+@media (min-width:760px){#battle{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="wrap">
+<header>
+ <h1>Banner Drops</h1>
+ <p class="tag">Free TikTok live banners. Banner of the Day + new drops daily. Vote for your favorite.</p>
+ <a class="tik" href="https://www.tiktok.com/@astrosyzygy" target="_blank" rel="noopener">Follow @astrosyzygy for new banners daily</a>
+</header>
+
+<section class="card how" id="how">
+ <h2 style="margin:0 0 6px;color:var(--cyan)">How to add a TikTok banner</h2>
+ <ol><li>Open your <b>profile</b></li><li>Tap <b>Edit profile</b></li><li>Tap <b>Change background</b> → <b>Upload</b> a photo or video</li><li><b>Adjust</b> it → tap <b>Save</b></li></ol>
+ <p class="note">Don't see it? Banners are rolling out gradually. Update TikTok to the latest version.</p>
+ <a class="tut" id="tut" href="#" target="_blank" rel="noopener">▶ Watch the tutorial</a>
+</section>
+
+<h2 style="color:var(--gold)">Banner of the Day</h2>
+<div id="botd"><div class="empty">Loading…</div></div>
+
+<h2 style="color:var(--mag)">Today's Battle</h2>
+<p class="sub">3 new banners. Vote for your favorite. The leader takes the top spot live.</p>
+<div id="battle"><div class="empty">Loading…</div></div>
+
+<h2 style="color:var(--cyan)">Rankings</h2>
+<div class="tabs"><button data-m="hot" class="on">Trending</button><button data-m="all">All-time</button></div>
+<div id="rank"><div class="empty">Loading…</div></div>
+
+<h2 style="color:var(--gold)">Free Guide</h2>
+<a class="card guide" href="https://astrosyzygy.github.io/free-guides/space-edit-capcut/" target="_blank" rel="noopener">
+ <img src="guide.jpg" alt="Space Video Guide cover" loading="lazy">
+ <div><div class="title">Space Video Guide</div><div class="sub" style="margin:4px 0 0">Step-by-step: make space edits in CapCut on your phone.</div><span class="cta">Get the guide</span></div>
+</a>
+
+<footer>Made by <a href="https://www.tiktok.com/@astrosyzygy" target="_blank" rel="noopener">@astrosyzygy</a> · <a href="https://astrosyzygy.github.io/daily-games/">Astrosyzygy</a></footer>
+</div>
+
+<div id="sheet" hidden><div class="pane">
+ <h3><span id="ctitle">Comments</span><button id="cclose" aria-label="Close">×</button></h3>
+ <div id="clist"></div>
+ <div class="cform"><input id="cname" maxlength="20" placeholder="Name"><input id="ctext" maxlength="200" placeholder="Say something…"><button id="csend">Post</button></div>
+</div></div>
+<div id="toast"></div>
+<div id="mus"><button id="mbtn" aria-label="Music on/off">🔇</button><span>Music: Wrong Place — Hurricane Wisdom</span></div>
+<audio id="aud" src="music.mp3" loop preload="none"></audio>
+
+<script src="fb-config.js"></script>
+<script>
+'use strict';
+const TUTORIAL_URL='https://www.tiktok.com/@astrosyzygy'; // swap for the pinned tutorial video URL
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('tut').href=TUTORIAL_URL;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)}
+function ga(ev,id){try{gtag('event',ev,{banner_id:id})}catch(e){}}
+
+// ---------- stars ----------
+(function(){const c=$('#stars'),x=c.getContext('2d');let st=[];function rs(){c.width=innerWidth;c.height=innerHeight;st=Array.from({length:Math.min(140,innerWidth/6|0)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.3+.2,p:Math.random()*6}))}
+rs();addEventListener('resize',rs);function f(t){x.clearRect(0,0,c.width,c.height);for(const s of st){x.globalAlpha=.35+.35*Math.sin(t/900+s.p);x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}if(!RM)requestAnimationFrame(f)}requestAnimationFrame(f)})();
+
+// ---------- state ----------
+let CFG=null,LIST=null,by={},D={likes:{},votes:{},dl:{},views:{},comments:{},hidden:{}},uid=null,db=null,online=false;
+const today=new Date().toISOString().slice(0,10);
+const nk=o=>o?Object.keys(o).length:0;
+
+// ---------- comment analysis (ranking only, never shown) ----------
+function analyze(m){const L=CFG.lexicon,t=' '+String(m).toLowerCase().replace(/\s+/g,' ')+' ';
+ for(const w of L.abuse.concat(L.spam))if(t.includes(w))return{spam:true,s:0};
+ const toks=t.split(/[^a-z0-9'’]+/).filter(Boolean);const pos=new Set(L.positive),neg=new Set(L.negative),ngt=new Set(L.negators);let sum=0;
+ toks.forEach((w,i)=>{let v=pos.has(w)?1:neg.has(w)?-1:0;if(!v)return;if(ngt.has(toks[i-1])||ngt.has(toks[i-2]))v=-v;sum+=v});
+ for(const w of L.positive)if(/[^\x00-\x7f]/.test(w)||w.includes(' '))if(t.includes(w))sum+=1;
+ for(const w of L.negative)if(/[^\x00-\x7f]/.test(w)||w.includes(' '))if(t.includes(w))sum-=1;
+ return{spam:false,s:sum>0?1:sum<0?-1:0}}
+function visibleComments(bid){const out=[],seen={};const cs=D.comments[bid]||{};
+ Object.entries(cs).sort((a,b)=>(a[1].t||0)-(b[1].t||0)).forEach(([cid,c])=>{if(D.hidden[cid])return;const k=c.u+'|'+String(c.m).trim().toLowerCase();const a=analyze(c.m);const rep=seen[k];seen[k]=1;out.push({cid,c,a,rep})});return out}
+
+// ---------- ranking ----------
+function stats(bid){const G=CFG.guards,W=CFG.weights,C=CFG.comment;const views=D.views[bid]||{};const viewers=new Set(Object.keys(views));
+ const ok=u=>!G.requireView||viewers.has(u);const cnt=o=>Object.keys(o||{}).filter(ok).length;
+ const votes=cnt(D.votes[bid]),likes=cnt(D.likes[bid]),dls=cnt(D.dl[bid]);let viewN=0;for(const v of Object.values(views))viewN+=(v&&v.c)||0;
+ let cp=0,neg=0;const negBy={};let shown=0;
+ for(const {c,a,rep} of visibleComments(bid)){if(a.spam)continue;shown++;if(rep)continue;
+  if(a.s>0)cp+=C.positive;else if(a.s<0){negBy[c.u]=(negBy[c.u]||0)+1;if(negBy[c.u]<=G.negativePerUserPerBanner)neg+=-C.negative}else cp+=C.neutral}
+ const voteScore=votes*W.vote;neg=Math.min(neg,G.negativeCapAbs,voteScore*G.negativeCapFracOfVotes);
+ const total=voteScore+dls*W.download+likes*W.like+viewN*W.view+cp-neg;
+ const b=by[bid];const age=Math.max(0,(Date.now()-Date.parse(b.added+'T00:00:00Z'))/36e5);
+ const hot=total/Math.pow(age+CFG.hot.ageOffsetHours,CFG.hot.gravity);
+ return{total,hot,pub:{likes:nk(D.likes[bid]),votes:nk(D.votes[bid]),dl:nk(D.dl[bid]),cm:shown}}}
+
+// ---------- rendering ----------
+const fmt=n=>online?String(n):'–';
+function counts(p){return `<div class="counts"><span>❤ <b>${fmt(p.likes)}</b></span><span>▲ <b>${fmt(p.votes)}</b> votes</span><span>⬇ <b>${fmt(p.dl)}</b></span><span>💬 <b>${fmt(p.cm)}</b></span></div>`}
+function btns(id,small){const L=uid&&D.likes[id]&&D.likes[id][uid],V=uid&&D.votes[id]&&D.votes[id][uid];
+ const base='banners/'+id+'/';
+ return `<div class="btns"><button class="vt${V?' on':''}" data-a="vote" data-id="${id}">▲ ${V?'Voted':'Vote'}</button><button class="lk${L?' on':''}" data-a="like" data-id="${id}">❤ ${L?'Liked':'Like'}</button>${small?'':`<button data-a="cm" data-id="${id}">💬 Chat</button>`}<a class="dl" data-a="dl" data-id="${id}" href="${base}${id}-1920x1080.mp4" download="${id}-banner.mp4">⬇ Get</a></div>`}
+function vid(id){const base='banners/'+id+'/';return `<video muted loop playsinline preload="none" poster="${base}poster.jpg" data-src="${base}preview.mp4" data-id="${id}"></video>`}
+function cardInner(id,tags,extra,small){const b=by[id],s=stats(id);return `<div class="vid">${vid(id)}<div class="bad">${tags}</div></div><div class="info"><div class="title">${esc(b.title)}</div>${extra||''}${counts(s.pub)}${btns(id,small)}</div>`}
+
+function latest(map){const ks=Object.keys(map||{}).filter(k=>k<=today).sort();return ks.length?map[ks[ks.length-1]]:null}
+function botdId(){return latest(LIST.botd)||LIST.banners.slice().sort((a,b)=>b.added<a.added?-1:1)[0].id}
+function battleIds(){const b=latest(LIST.battle);if(b)return b.filter(i=>by[i]);const bd=botdId();return LIST.banners.filter(x=>x.id!==bd).slice(-3).map(x=>x.id)}
+
+function renderBotd(){const id=botdId();$('#botd').innerHTML=`<div class="card hero" data-id="${id}">${cardInner(id,'<span>BANNER OF THE DAY</span>')}</div>`}
+
+let battleOrder=[];
+function renderBattle(){const ids=battleIds();const host=$('#battle');if(!ids.length){host.innerHTML='<div class="empty">New battle soon.</div>';return}
+ const sc=ids.map(id=>({id,s:stats(id)}));const anyScore=sc.some(x=>x.s.hot>0);
+ const order=anyScore?sc.slice().sort((a,b)=>b.s.hot-a.s.hot).map(x=>x.id):ids.slice();
+ const sum=sc.reduce((a,x)=>a+Math.max(0,x.s.hot),0);const pct={};sc.forEach(x=>pct[x.id]=sum>0?Math.round(100*Math.max(0,x.s.hot)/sum):Math.round(100/ids.length));
+ const first={};host.querySelectorAll('.card[data-id]').forEach(el=>first[el.dataset.id]=el.getBoundingClientRect());
+ const changed=order.join()!==battleOrder.join();
+ if(changed||!host.querySelector('.card')){
+  host.innerHTML=order.map((id,i)=>{const lead=i===0;const bar=`<div class="pct"><span>${lead&&anyScore?'Leading':'Votes'}</span><b>${pct[id]}%</b></div><div class="bar"><i style="width:${pct[id]}%"></i></div>`;
+   const inner=cardInner(id,(lead?(anyScore?'<span class="win">👑 WINNING</span>':'<span class="win">👑 VOTE NOW</span>'):'')+'<span class="new">NEW</span>',bar,!lead&&false);
+   return lead?`<div class="card lead" data-id="${id}"><div class="inner">${inner}</div></div>`:`<div class="card" data-id="${id}">${inner}</div>`}).join('');
+  if(!RM&&Object.keys(first).length)host.querySelectorAll('.card[data-id]').forEach(el=>{const f=first[el.dataset.id];if(!f)return;const l=el.getBoundingClientRect();
+   el.style.transformOrigin='top left';el.style.transform=`translate(${f.left-l.left}px,${f.top-l.top}px) scale(${f.width/l.width},${f.height/l.height})`;el.style.transition='none';
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';el.style.transform=''}))});
+  battleOrder=order;hookVideos(host)}
+ else{order.forEach(id=>{const el=host.querySelector(`.card[data-id="${id}"]`);const p=el.querySelector('.pct b'),i=el.querySelector('.bar i');if(p)p.textContent=pct[id]+'%';if(i)i.style.width=pct[id]+'%';const s=stats(id);el.querySelector('.counts').outerHTML=counts(s.pub);el.querySelector('.btns').outerHTML=btns(id)})}}
+
+let rankMode='hot';
+function renderRank(){const rows=LIST.banners.map(b=>({b,s:stats(b.id)})).sort((x,y)=>rankMode==='hot'?y.s.hot-x.s.hot:y.s.total-x.s.total).slice(0,30);
+ $('#rank').innerHTML=rows.map((r,i)=>{const id=r.b.id,p=r.s.pub;return `<div class="row"><div class="rk">${i+1}</div><img src="banners/${id}/poster.jpg" alt="" loading="lazy"><div><div class="t">${esc(r.b.title)}</div><div class="c">❤ ${fmt(p.likes)} · ▲ ${fmt(p.votes)} · ⬇ ${fmt(p.dl)} · 💬 ${fmt(p.cm)}</div></div><a href="banners/${id}/${id}-1920x1080.mp4" download="${id}-banner.mp4" data-a="dl" data-id="${id}">⬇ Get</a></div>`}).join('')||'<div class="empty">No banners yet.</div>'}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{rankMode=b.dataset.m;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));renderRank()});
+
+function refreshBotdCounts(){const el=$('#botd .card');if(!el)return;const id=el.dataset.id;el.querySelector('.counts').outerHTML=counts(stats(id).pub);el.querySelector('.btns').outerHTML=btns(id)}
+let rt=0;function rerender(){if(rt)return;rt=requestAnimationFrame(()=>{rt=0;refreshBotdCounts();renderBattle();renderRank();if(openBid)renderComments();document.querySelectorAll('video').forEach(v=>{if(!v.paused&&v.dataset.id)markView(v.dataset.id)})})}
+
+// ---------- videos + views ----------
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>=.5){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});v._vt=setTimeout(()=>markView(v.dataset.id),1000)}else{v.pause();clearTimeout(v._vt)}}),{threshold:[0,.5]}):null;
+function hookVideos(root){root.querySelectorAll('video[data-src]').forEach(v=>{if(io)io.observe(v);else{v.src=v.dataset.src;v.play().catch(()=>{})}})}
+const viewed={},loaded={};function markView(id){if(!online||!uid||!loaded.views||viewed[id])return;viewed[id]=1;const d=Math.floor(Date.now()/DAY);const cur=(D.views[id]||{})[uid];
+ if(cur&&cur.d>=d)return;db.ref(`banners/views/${id}/${uid}`).set({d,c:cur?(cur.c||0)+1:1}).catch(()=>{})}
+
+// ---------- actions ----------
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const id=t.dataset.id,a=t.dataset.a;
+ if(a==='dl'){ga('banner_download',id);if(online&&uid&&!(D.dl[id]&&D.dl[id][uid]))db.ref(`banners/dl/${id}/${uid}`).set(firebase.database.ServerValue.TIMESTAMP).catch(()=>{});return}
+ e.preventDefault();
+ if(a==='cm'){openComments(id);return}
+ if(!online||!uid){toast('Voting opens soon');return}
+ markView(id);
+ const key=a==='vote'?'votes':'likes';const on=D[key][id]&&D[key][id][uid];const ref=db.ref(`banners/${key}/${id}/${uid}`);
+ (on?ref.remove():ref.set(firebase.database.ServerValue.TIMESTAMP)).then(()=>{if(!on){ga(a==='vote'?'banner_vote':'banner_like',id);toast(a==='vote'?'Vote counted':'Liked')}}).catch(()=>toast('Voting opens soon'))});
+
+// ---------- comments ----------
+let openBid=null;
+function openComments(id){openBid=id;$('#ctitle').textContent='Comments · '+by[id].title;$('#cname').value=localStorage.getItem('bd_name')||'';$('#sheet').hidden=false;renderComments()}
+$('#cclose').onclick=()=>{$('#sheet').hidden=true;openBid=null};$('#sheet').onclick=e=>{if(e.target.id==='sheet'){$('#sheet').hidden=true;openBid=null}};
+function ago(t){const s=(Date.now()-t)/1e3;return s<60?'now':s<3600?Math.floor(s/60)+'m':s<86400?Math.floor(s/3600)+'h':Math.floor(s/86400)+'d'}
+function renderComments(){const list=visibleComments(openBid).filter(x=>!x.a.spam&&!x.rep).reverse().slice(0,60);
+ $('#clist').innerHTML=online?(list.map(({c})=>`<div class="cm"><b>${esc(c.n||'Guest')}</b><small>${ago(c.t||Date.now())}</small><div>${esc(c.m)}</div></div>`).join('')||'<div class="empty">No comments yet. Be first.</div>'):'<div class="empty">Comments open soon.</div>'}
+$('#csend').onclick=()=>{const m=$('#ctext').value.trim().slice(0,CFG.guards.maxCommentLen),n=$('#cname').value.trim().slice(0,20);if(!m)return;
+ if(!online||!uid){toast('Comments open soon');return}
+ localStorage.setItem('bd_name',n);const a=analyze(m);const key=db.ref('banners/comments/'+openBid).push().key;const TS=firebase.database.ServerValue.TIMESTAMP;
+ const up={};up[`banners/comments/${openBid}/${key}`]={u:uid,n:n||null,m,t:TS,s:a.s,x:a.spam};up[`banners/lastc/${uid}`]=TS;
+ db.ref().update(up).then(()=>{$('#ctext').value='';ga('banner_comment',openBid);if(a.spam)toast('Posted')}).catch(()=>toast('Slow down, try again in a few seconds'))};
+
+// ---------- music ----------
+(function(){const a=$('#aud'),b=$('#mbtn');a.volume=.25;let want=localStorage.getItem('bd_music')!=='off',started=false;
+ const ui=()=>b.textContent=(want&&!a.paused)?'🔊':'🔇';
+ const play=()=>{if(!want||document.hidden)return;a.play().then(ui).catch(ui)};
+ const first=()=>{if(started)return;started=true;['pointerdown','touchstart','keydown','scroll'].forEach(e=>removeEventListener(e,first,true));play()};
+ ['pointerdown','touchstart','keydown','scroll'].forEach(e=>addEventListener(e,first,{capture:true,passive:true}));
+ b.addEventListener('click',e=>{e.stopPropagation();started=true;want=!(want&&!a.paused);localStorage.setItem('bd_music',want?'on':'off');if(want)play();else{a.pause();ui()}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause();else if(started)play()});
+ a.addEventListener('pause',ui);a.addEventListener('play',ui)})();
+
+// ---------- firebase ----------
+function loadScript(s){return new Promise((r,j)=>{const e=document.createElement('script');e.src=s;e.onload=r;e.onerror=j;document.head.appendChild(e)})}
+async function connect(){const FB='https://www.gstatic.com/firebasejs/10.12.2/';
+ try{await loadScript(FB+'firebase-app-compat.js');await loadScript(FB+'firebase-auth-compat.js');await loadScript(FB+'firebase-database-compat.js');
+  firebase.initializeApp(window.FIREBASE_CONFIG);db=firebase.database();
+  for(const k of Object.keys(D))db.ref('banners/'+k).on('value',s=>{D[k]=s.val()||{};loaded[k]=1;online=true;rerender()},()=>{});
+  const cred=await firebase.auth().signInAnonymously();uid=cred.user.uid;rerender()}
+ catch(e){console.warn('offline mode',e&&e.message)}}
+
+Promise.all([fetch('ranking.json',{cache:'no-cache'}).then(r=>r.json()),fetch('banners.json',{cache:'no-cache'}).then(r=>r.json())]).then(([c,l])=>{
+ CFG=c;LIST=l;LIST.banners=LIST.banners.filter(b=>b&&b.id);by=Object.fromEntries(LIST.banners.map(b=>[b.id,b]));
+ renderBotd();renderBattle();renderRank();hookVideos(document);connect()}).catch(e=>{$('#botd').innerHTML='<div class="empty">Couldn\'t load banners. Refresh to try again.</div>';console.error(e)});
+</script>
+</body>
+</html>

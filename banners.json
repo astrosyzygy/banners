@@ -1,0 +1,35 @@
+{
+  "note": "Banner list for astrosyzygy.github.io/banners/. Each banner lives in banners/<id>/ (preview.mp4 960x540, poster.jpg, <id>-1920x1080.mp4, <id>-still.jpg). 'botd' maps date -> Banner of the Day id. 'battle' maps date -> today's 3 head-to-head ids. Managed by build/add_banners.py.",
+  "botd": {
+    "2026-12-12": "astronaut-sparks"
+  },
+  "battle": {
+    "2026-12-12": [
+      "space-collage",
+      "hurricane-wisdom-face",
+      "hurricane-wisdom-trust"
+    ]
+  },
+  "banners": [
+    {
+      "id": "astronaut-sparks",
+      "title": "Astronaut Sparks",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "space-collage",
+      "title": "Space Collage",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "hurricane-wisdom-face",
+      "title": "Hurricane Wisdom",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "hurricane-wisdom-trust",
+      "title": "Hurricane Wisdom: Trust 2027",
+      "added": "2026-12-12"
+    }
+  ]
+}

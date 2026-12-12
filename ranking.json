@@ -1,0 +1,23 @@
+{
+  "note": "ONE config for banner ranking. Read by banners/index.html (live ranking) and banners-build/pick_botd.py + story.py (daily job). Tune numbers here only.",
+  "weights": { "vote": 3, "download": 4, "like": 2, "view": 0.05 },
+  "comment": { "positive": 2, "neutral": 1, "negative": -3, "spam": 0 },
+  "hot": { "ageOffsetHours": 2, "gravity": 1.5 },
+  "guards": {
+    "requireView": true,
+    "negativePerUserPerBanner": 1,
+    "negativeCapAbs": 12,
+    "negativeCapFracOfVotes": 0.9,
+    "maxCommentLen": 200,
+    "commentCooldownSec": 20,
+    "botdCooldownDays": 7,
+    "keepDays": 14
+  },
+  "lexicon": {
+    "positive": ["fire","hard","goated","goat","clean","crazy","insane","beautiful","beauty","love","loved","lovely","amazing","awesome","sick","dope","nice","cool","best","perfect","fye","valid","bussin","peak","w","dub","gorgeous","stunning","sweet","great","good","wow","elite","smooth","art","masterpiece","banger","slaps","cold","tuff","hard af","so good","need this","using this","🔥","😍","❤","❤️","💯","🤩","👏","👍","🙌","😮","🥶","🐐","✨","💜","💙"],
+    "negative": ["ugly","trash","mid","boring","blurry","blurred","pixelated","bad","worst","hate","lame","cheeks","cringe","garbage","awful","terrible","meh","weak","dead","l","flop","laggy","low quality","mid af","dog water","doodoo","copied","stolen","👎","🤮","🤢","💩","😴","🥱"],
+    "negators": ["not","isn't","isnt","aint","ain't","no","never","dont","don't","doesn't","doesnt","wasn't","wasnt","hardly","nah"],
+    "spam": ["http","https","www.",".com",".net",".gg","discord.gg","t.me/","bit.ly","free robux","follow me","f4f","sub4sub","check my","dm me","onlyfans","telegram","cashapp"],
+    "abuse": ["nigger","nigga","faggot","fag","retard","tranny","kike","spic","chink","kys","kill yourself","rape"]
+  }
+}
