@@ -3,39 +3,8 @@
   "botd": {
     "2026-12-12": "black-hole"
   },
-  "battle": {
-    "2026-12-12": [
-      "gta6-space",
-      "astronaut-sparks",
-      "chrome-hearts"
-    ]
-  },
+  "battle": {},
   "banners": [
-    {
-      "id": "astronaut-sparks",
-      "title": "Astronaut Sparks",
-      "added": "2026-12-12"
-    },
-    {
-      "id": "hurricane-wisdom-face",
-      "title": "Hurricane Wisdom",
-      "added": "2026-12-12"
-    },
-    {
-      "id": "hurricane-wisdom-trust",
-      "title": "Hurricane Wisdom: Trust 2027",
-      "added": "2026-12-12"
-    },
-    {
-      "id": "gta6-space",
-      "title": "GTA 6 Space",
-      "added": "2026-12-12"
-    },
-    {
-      "id": "chrome-hearts",
-      "title": "Chrome Hearts",
-      "added": "2026-12-12"
-    },
     {
       "id": "black-hole",
       "title": "Black Hole (the original)",

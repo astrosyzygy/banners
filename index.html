@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Free TikTok Live Banners — Banner of the Day | Astrosyzygy</title>
-<meta name="description" content="How to add a TikTok banner (the new profile background update) + free TikTok live banner downloads. Banner of the Day, 3 new moving banners daily, vote for your favorite.">
+<meta name="description" content="How to add a TikTok banner (the new profile background update) + free TikTok live banner downloads. Free moving banner download.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Free TikTok Live Banners — Banner of the Day | Astrosyzygy">
 <meta property="og:description" content="How to add a TikTok banner + free live banner downloads. Banner of the Day + 3 new daily.">
@@ -113,8 +113,8 @@ footer a{color:var(--mute)}
 <div class="wrap">
 <header>
  <h1>Banner Drops</h1>
- <p class="tag">Free TikTok live banners. Banner of the Day + new drops daily. Vote for your favorite.</p>
- <a class="tik" href="https://www.tiktok.com/@astrosyzygy" target="_blank" rel="noopener">Follow @astrosyzygy for new banners daily</a>
+ <p class="tag">Free TikTok live banner. Download it, like it, set it as your profile background.</p>
+ <a class="tik" href="https://www.tiktok.com/@astrosyzygy" target="_blank" rel="noopener">Follow @astrosyzygy</a>
 </header>
 
 <section class="card how" id="how">
@@ -126,14 +126,6 @@ footer a{color:var(--mute)}
 
 <h2 style="color:var(--gold)">Banner of the Day</h2>
 <div id="botd"><div class="empty">Loading…</div></div>
-
-<h2 style="color:var(--mag)">Today's Battle</h2>
-<p class="sub"><b style="color:var(--text)">Keep your favorite banner alive.</b> Vote for the one you want to stay. The banner with the most votes when the battle ends at <b style="color:var(--gold)">3:30 PM ET</b> wins and stays up for the next round, while the others get swapped for fresh banners. The longer it keeps winning, the longer it stays. Like, comment and share to push your pick to the top. New challengers drop every day.</p>
-<div id="battle"><div class="empty">Loading…</div></div>
-
-<h2 style="color:var(--cyan)">Rankings</h2>
-<div class="tabs"><button data-m="hot" class="on">Trending</button><button data-m="all">All-time</button></div>
-<div id="rank"><div class="empty">Loading…</div></div>
 
 <h2 style="color:var(--gold)">Free Guide</h2>
 <a class="card guide" href="https://astrosyzygy.github.io/free-guides/space-edit-capcut/" target="_blank" rel="noopener">
@@ -199,21 +191,21 @@ function stats(bid){const G=CFG.guards,W=CFG.weights,C=CFG.comment;const views=D
 
 // ---------- rendering ----------
 const fmt=n=>online?String(n):'–';
-function counts(p){return `<div class="counts"><span>❤ <b>${fmt(p.likes)}</b></span><span>▲ <b>${fmt(p.votes)}</b> votes</span><span>⬇ <b>${fmt(p.dl)}</b></span><span>💬 <b>${fmt(p.cm)}</b></span></div>`}
+function counts(p){return `<div class="counts"><span>❤ <b>${fmt(p.likes)}</b></span><span>⬇ <b>${fmt(p.dl)}</b></span><span>💬 <b>${fmt(p.cm)}</b></span></div>`}
 function btns(id,small){const L=uid&&D.likes[id]&&D.likes[id][uid],V=uid&&D.votes[id]&&D.votes[id][uid];
  const base='banners/'+id+'/';
- const IB=LIST&&battleIds().includes(id);return `<div class="btns">${IB?`<button class="vt${V?' on':''}" data-a="vote" data-id="${id}">▲ ${V?'Voted':'Vote'}</button>`:''}<button class="lk${L?' on':''}" data-a="like" data-id="${id}">❤ ${L?'Liked':'Like'}</button>${small?'':`<button data-a="cm" data-id="${id}">💬 Chat</button>`}<a class="dl" data-a="dl" data-id="${id}" href="${base}${id}-1920x1080.mp4" download="${id}-banner.mp4">⬇ Get</a></div>`}
+ const IB=false;return `<div class="btns">${IB?`<button class="vt${V?' on':''}" data-a="vote" data-id="${id}">▲ ${V?'Voted':'Vote'}</button>`:''}<button class="lk${L?' on':''}" data-a="like" data-id="${id}">❤ ${L?'Liked':'Like'}</button>${small?'':`<button data-a="cm" data-id="${id}">💬 Chat</button>`}<a class="dl" data-a="dl" data-id="${id}" href="${base}${id}-1920x1080.mp4" download="${id}-banner.mp4">⬇ Get</a></div>`}
 function vid(id){const base='banners/'+id+'/';return `<video muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="auto" poster="${base}poster.jpg" data-src="${base}preview.mp4" data-id="${id}"></video>`}
 function cardInner(id,tags,extra,small){const b=by[id],s=stats(id);return `<div class="vid">${vid(id)}<div class="bad">${tags}</div></div><div class="info"><div class="title">${esc(b.title)}</div>${extra||''}${counts(s.pub)}${btns(id,small)}</div>`}
 
 function latest(map){const ks=Object.keys(map||{}).filter(k=>k<=today).sort();return ks.length?map[ks[ks.length-1]]:null}
 function botdId(){return latest(LIST.botd)||LIST.banners.slice().sort((a,b)=>b.added<a.added?-1:1)[0].id}
-function battleIds(){const b=latest(LIST.battle);if(b)return b.filter(i=>by[i]);const bd=botdId();return LIST.banners.filter(x=>x.id!==bd).slice(-3).map(x=>x.id)}
+function battleIds(){return [];const b=latest(LIST.battle);if(b)return b.filter(i=>by[i]);const bd=botdId();return LIST.banners.filter(x=>x.id!==bd).slice(-3).map(x=>x.id)}
 
 function renderBotd(){const id=botdId();$('#botd').innerHTML=`<div class="card hero" data-id="${id}">${cardInner(id,'<span>BANNER OF THE DAY</span>')}</div>`}
 
 let battleOrder=[];
-function renderBattle(){const ids=battleIds();const host=$('#battle');if(!ids.length){host.innerHTML='<div class="empty">New battle soon.</div>';return}
+function renderBattle(){if(!$('#battle'))return;const ids=battleIds();const host=$('#battle');if(!ids.length){host.innerHTML='<div class="empty">New battle soon.</div>';return}
  const sc=ids.map(id=>({id,s:stats(id)}));const anyScore=sc.some(x=>x.s.hot>0);
  const order=anyScore?sc.slice().sort((a,b)=>b.s.hot-a.s.hot).map(x=>x.id):ids.slice();
  const sum=sc.reduce((a,x)=>a+Math.max(0,x.s.hot),0);const pct={};sc.forEach(x=>pct[x.id]=sum>0?Math.round(100*Math.max(0,x.s.hot)/sum):Math.round(100/ids.length));
@@ -230,7 +222,7 @@ function renderBattle(){const ids=battleIds();const host=$('#battle');if(!ids.le
  else{order.forEach(id=>{const el=host.querySelector(`.card[data-id="${id}"]`);const p=el.querySelector('.pct b'),i=el.querySelector('.bar i');if(p)p.textContent=pct[id]+'%';if(i)i.style.width=pct[id]+'%';const s=stats(id);el.querySelector('.counts').outerHTML=counts(s.pub);el.querySelector('.btns').outerHTML=btns(id)})}}
 
 let rankMode='hot';
-function renderRank(){const rows=LIST.banners.map(b=>({b,s:stats(b.id)})).sort((x,y)=>rankMode==='hot'?y.s.hot-x.s.hot:y.s.total-x.s.total).slice(0,30);
+function renderRank(){if(!$('#rank'))return;const rows=LIST.banners.map(b=>({b,s:stats(b.id)})).sort((x,y)=>rankMode==='hot'?y.s.hot-x.s.hot:y.s.total-x.s.total).slice(0,30);
  $('#rank').innerHTML=rows.map((r,i)=>{const id=r.b.id,p=r.s.pub;return `<div class="row"><div class="rk">${i+1}</div><img src="banners/${id}/poster.jpg" alt="" loading="lazy"><div><div class="t">${esc(r.b.title)}</div><div class="c">❤ ${fmt(p.likes)} · ▲ ${fmt(p.votes)} · ⬇ ${fmt(p.dl)} · 💬 ${fmt(p.cm)}</div></div><a href="banners/${id}/${id}-1920x1080.mp4" download="${id}-banner.mp4" data-a="dl" data-id="${id}">⬇ Get</a></div>`}).join('')||'<div class="empty">No banners yet.</div>'}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{rankMode=b.dataset.m;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));renderRank()});
 
